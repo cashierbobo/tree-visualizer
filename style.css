@@ -1,0 +1,233 @@
+/* =============================================================
+ * style.css —— 版面與顏色
+ * 想換顏色，改最上面 :root 裡的變數就好。
+ * ============================================================= */
+
+:root {
+  --bg: #f3f4f6;
+  --panel: #ffffff;
+  --line: #e1e4e8;
+  --text: #1f2933;
+  --muted: #6b7280;
+  --accent: #2563eb;
+
+  /* 節點狀態顏色 */
+  --c-current: #f97316;   /* 處理中 */
+  --c-visited: #93c5fd;   /* 已拜訪 */
+  --c-done:    #4ade80;   /* 完成 / 找到 */
+  --c-warn:    #f87171;   /* 警告 / 失衡 */
+  --c-edge:    #9aa5b1;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 20px;
+  background: #1f2933;
+  color: #fff;
+}
+header h1 { font-size: 18px; margin: 0; font-weight: 600; white-space: nowrap; }
+.op-title { color: #cbd5e1; font-size: 14px; }
+
+main {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr) 270px;
+  gap: 14px;
+  padding: 14px;
+  height: calc(100vh - 48px);
+  min-height: 600px;
+}
+
+/* ---------- 面板 ---------- */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+  overflow: auto;
+}
+.panel h2 {
+  font-size: 13px;
+  margin: 16px 0 8px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.panel h2:first-child { margin-top: 0; }
+
+label { font-size: 13px; color: var(--muted); }
+
+#valueInput {
+  display: block;
+  width: 100%;
+  margin: 6px 0 8px;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 15px;
+  border: 1px solid #cbd2da;
+  border-radius: 7px;
+}
+#valueInput:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+
+button, .file-btn {
+  font: inherit;
+  font-size: 14px;
+  color: var(--text);
+  padding: 7px 12px;
+  border-radius: 7px;
+  border: 1px solid #cbd2da;
+  background: #fff;
+  cursor: pointer;
+}
+button:hover:not(:disabled), .file-btn:hover { background: #f1f5f9; }
+button:disabled { opacity: .4; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.primary:hover:not(:disabled) { background: #1d4ed8; }
+button.danger { color: #b91c1c; }
+
+.file-btn { display: inline-block; }
+.file-btn input { display: none; }
+
+.notice {
+  min-height: 1.4em;
+  font-size: 13px;
+  color: #b45309;
+  margin: 10px 0 0;
+}
+.hint { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* ---------- 中間：畫布與播放 ---------- */
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  min-height: 0;
+}
+
+#canvas {
+  flex: 1;
+  width: 100%;
+  min-height: 300px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.explain {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+.step-count { font-size: 12px; color: var(--muted); }
+#message {
+  margin: 4px 0 0;
+  font-size: 17px;
+  line-height: 1.55;
+  min-height: 1.55em;
+}
+#message.error { color: #b91c1c; }
+
+.player { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.speed { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+
+/* ---------- 右欄：步驟紀錄 ---------- */
+.log-panel { display: flex; flex-direction: column; overflow: hidden; }
+#log {
+  position: relative;      /* 讓自動捲動的位置計算正確 */
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  margin: 0;
+  padding: 6px 0 0 36px;   /* 留空間給三位數的步驟編號 */
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.5;
+}
+#log li {
+  padding: 4px 6px;
+  border-radius: 5px;
+  cursor: pointer;
+  color: var(--muted);
+}
+#log li:hover { background: #f1f5f9; }
+#log li.active { background: #fff1e6; color: var(--text); font-weight: 600; }
+#log li.error { color: #b91c1c; }
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #334155; display: inline-block; }
+.dot.current { background: var(--c-current); border-color: #c2410c; }
+.dot.visited { background: var(--c-visited); border-color: #2563eb; }
+.dot.done    { background: var(--c-done);    border-color: #15803d; }
+.dot.warn    { background: var(--c-warn);    border-color: #b91c1c; }
+.bar { width: 18px; height: 4px; background: var(--c-current); display: inline-block; border-radius: 2px; }
+
+/* ---------- SVG 裡的元素 ---------- */
+.edge    { stroke: var(--c-edge); stroke-width: 2; }
+.edge.hl { stroke: var(--c-current); stroke-width: 4.5; stroke-linecap: round; }
+
+.node { cursor: pointer; }
+.node circle { fill: #fff; stroke: #334155; stroke-width: 2; }
+.node .val {
+  text-anchor: middle;
+  font-weight: 600;
+  fill: var(--text);
+  pointer-events: none;
+}
+.node .info {
+  text-anchor: middle;
+  font-size: 11px;
+  fill: var(--muted);
+  pointer-events: none;
+}
+.node.current circle { fill: var(--c-current); stroke: #c2410c; stroke-width: 3; }
+.node.current .val   { fill: #fff; }
+.node.visited circle { fill: var(--c-visited); stroke: #2563eb; }
+.node.done circle    { fill: var(--c-done); stroke: #15803d; stroke-width: 3; }
+.node.warn circle    { fill: var(--c-warn); stroke: #b91c1c; stroke-width: 3; }
+.node.removed        { cursor: default; }
+.node.removed circle { stroke-dasharray: 4 3; }
+
+.ptr rect, .ptr path { fill: #1f2933; }
+.ptr text {
+  fill: #fff;
+  font-size: 12px;
+  text-anchor: middle;
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.empty { fill: var(--muted); text-anchor: middle; font-size: 16px; }
+
+/* ---------- 窄螢幕：改成上下排 ---------- */
+@media (max-width: 1000px) {
+  main { grid-template-columns: 1fr; height: auto; }
+  #canvas { min-height: 420px; }
+  .log-panel { max-height: 320px; }
+}
+
+/* 走過的邊（藍色） */
+.edge.visited { stroke: #3b82f6; stroke-width: 4; stroke-linecap: round; }
+.bar.visited  { background: #3b82f6; }

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>樹狀結構視覺化互動程式</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>樹狀結構視覺化</h1>
+    <span id="opTitle" class="op-title"></span>
+  </header>
+
+  <main>
+    <!-- 左欄：輸入資料與操作 -->
+    <section class="panel input-panel">
+      <h2>1　輸入資料</h2>
+      <label for="valueInput">數值（多個請用空白或逗號分隔）</label>
+      <input id="valueInput" type="text" placeholder="例如：50 30 70 20 40" autocomplete="off">
+
+      <div class="btn-row">
+        <button id="btnInsert" class="primary">插入</button>
+        <button id="btnRemove">刪除</button>
+        <button id="btnSearch">搜尋</button>
+      </div>
+
+      <h2>2　走訪</h2>
+      <div class="btn-row">
+        <button id="btnPre">前序</button>
+        <button id="btnIn">中序</button>
+        <button id="btnPost">後序</button>
+        <button id="btnLevel">層序</button>
+      </div>
+
+      <h2>3　其他</h2>
+      <div class="btn-row">
+        <label class="file-btn">從檔案讀取
+          <input id="fileInput" type="file" accept=".txt,.csv,.json">
+        </label>
+        <button id="btnRandom" title="清空後插入 10 個不重複的隨機數">隨機插入 10 個數</button>
+        <button id="btnSample" title="清空後插入 50 30 70 20 40 60 80">插入測資</button>
+      </div>
+      <div class="btn-row">
+        <button id="btnDemo">看示範</button>
+        <button id="btnClear" class="danger">清空樹</button>
+      </div>
+
+      <p id="notice" class="notice" aria-live="polite"></p>
+      <p class="hint">小技巧：點畫面上的節點，會把它的值填進輸入框（方便選搜尋目標或要刪除的節點）。</p>
+    </section>
+
+    <!-- 中間：SVG 畫布、步驟說明、播放控制 -->
+    <section class="stage">
+      <svg id="canvas" preserveAspectRatio="xMidYMin meet" aria-label="樹狀結構畫布"></svg>
+
+      <div class="explain">
+        <div id="stepCount" class="step-count">尚無步驟</div>
+        <p id="message"></p>
+      </div>
+
+      <div class="player">
+        <button id="btnFirst" title="回到第一步（Home）">⏮ 重新開始</button>
+        <button id="btnPrev"  title="上一步（←）">◀ 上一步</button>
+        <button id="btnPlay"  title="自動播放 / 暫停（空白鍵）" class="primary">▶ 播放</button>
+        <button id="btnNext"  title="下一步（→）">下一步 ▶</button>
+        <button id="btnLast"  title="直接跳到最後（End）">直接結束 ⏭</button>
+        <label class="speed">速度
+          <input id="speed" type="range" min="1" max="5" value="3">
+        </label>
+      </div>
+    </section>
+
+    <!-- 右欄：步驟紀錄與圖例 -->
+    <aside class="panel log-panel">
+      <h2>步驟紀錄（點一下可跳過去）</h2>
+      <ol id="log"></ol>
+      <div class="legend">
+        <span><i class="dot current"></i>處理中</span>
+        <span><i class="dot visited"></i>已拜訪</span>
+        <span><i class="dot done"></i>完成 / 找到</span>
+        <span><i class="dot warn"></i>警告 / 失衡</span>
+        <span><i class="bar"></i>高亮的邊</span>
+        <span><i class="bar visited"></i>走過的邊</span>
+      </div>
+    </aside>
+  </main>
+
+  <!-- 載入順序很重要：visualizer.js 先提供 rec，tree.js 才能用 -->
+  <script src="visualizer.js"></script>
+  <script src="tree.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
